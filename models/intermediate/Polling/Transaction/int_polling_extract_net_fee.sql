@@ -3,6 +3,7 @@ with int_polling_extract_metadata as (select * from {{ ref("int_polling_extract_
 exchange_rate as 
 (select 
     *,
+    ifnull(
     CASE currency
         WHEN 'THB' THEN SAFE_CAST(JSON_VALUE(exchange_rates, '$.THB.rate') as float64)
         WHEN 'MYR' THEN SAFE_CAST(JSON_VALUE(exchange_rates, '$.MYR.rate') as float64)
@@ -15,7 +16,7 @@ exchange_rate as
         WHEN 'GBP' THEN SAFE_CAST(JSON_VALUE(exchange_rates, '$.GBP.rate')as float64)
         WHEN 'EUR' THEN SAFE_CAST(JSON_VALUE(exchange_rates, '$.EUR.rate')as float64)
         ELSE NULL
-    END AS extracted_exchange_rate,
+    END,1) AS extracted_exchange_rate,
     ifnull((
     SELECT SUM(SAFE_CAST(JSON_VALUE(refund, '$.total') AS NUMERIC))
     FROM UNNEST(JSON_QUERY_ARRAY(refunds)) AS refund
