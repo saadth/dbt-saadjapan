@@ -21,7 +21,6 @@ organized as (
     purchase_reason,
     purchase_location,
     shipping_country as purchased_country,
-    shipping_address_1,
     payment_method,
     extracted_exchange_rate as exchange_rate,
     thb_price,
