@@ -3,7 +3,7 @@ with
 organized as (
     select
     order_number,
-    customer_id,
+    member,
     product_image_link,
     product_id,
     date_modified,
