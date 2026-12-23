@@ -139,7 +139,7 @@ case
     when o.created_via = "checkout" then "Website"
     when a.cpos_source = "phone" then "Message/Phone"
 end as purchase_location,
-
+if(customer_id=17 or customer_id=0,"Non-member","Member") as member,
 IF(TRIM(a.tracking_number) = '', NULL, a.tracking_number) as tracking_number, 
 --payment fees--
 IF(TRIM(a.stripe_fee) = '', NULL, a.stripe_fee) as stripe_fee, 
